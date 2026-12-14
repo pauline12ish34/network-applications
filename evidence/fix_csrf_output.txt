@@ -1,0 +1,20 @@
+[*] Target: http://127.0.0.1:8081
+[*] CSRF token obtained: (none / not sent)
+[*] Uploading a genuine 1x1 PNG (avatar=me.png)...
+    HTTP 200
+    Response:
+        <!doctype html>
+        <html lang="en">
+        <head><meta charset="utf-8"><title>Profile picture (fixed)</title></head>
+        <body style="font-family:system-ui;max-width:640px;margin:40px auto">
+          <h1>Upload your profile picture</h1>
+          <p style="color:#070">Hardened version.</p>
+          <form method="post" enctype="multipart/form-data">
+            <!-- FIX 1: CSRF token travels with every upload -->
+            <input type="hidden" name="csrf" value="baed4991a174d5f3bb8ec00af8180d1afa7a573be82501ef129a913d6a9c9765">
+            <input type="file" name="avatar" required>
+            <button type="submit">Upload</button>
+          </form>
+          <pre>REJECTED: CSRF token missing or invalid.</pre></body>
+        </html>
+RESULT: LEGIT_FAIL

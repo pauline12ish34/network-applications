@@ -1,0 +1,29 @@
+name: web-security-lab
+
+services:
+  # Vulnerable app  ->  http://127.0.0.1:8080
+  vuln:
+    build:
+      context: .
+      dockerfile: vulnerable/Dockerfile
+    container_name: wslab-vuln
+    ports:
+      - "8080:80"
+    environment:
+      - STUDENT_ID=223012561
+    volumes:
+      # The flag lives OUTSIDE the web root, shared with the fixed app.
+      - ./storage:/flag
+
+  # Fixed app  ->  http://127.0.0.1:8081
+  fixed:
+    build:
+      context: .
+      dockerfile: fixed/Dockerfile
+    container_name: wslab-fixed
+    ports:
+      - "8081:80"
+    environment:
+      - STUDENT_ID=223012561
+    volumes:
+      - ./storage:/flag

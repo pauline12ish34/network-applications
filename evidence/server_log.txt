@@ -1,0 +1,15 @@
+===== VULNERABLE app (:8080) access log =====
+wslab-vuln  | 172.19.0.1 - - [14/Dec/2026:18:17:41 +0000] "GET / HTTP/1.1" 200 675 "-" "curl/8.18.0"
+wslab-vuln  | 172.19.0.1 - - [14/Dec/2026:18:17:44 +0000] "GET / HTTP/1.1" 200 694 "-" "Python-urllib/3.12"
+wslab-vuln  | 172.19.0.1 - - [14/Dec/2026:18:17:44 +0000] "POST / HTTP/1.1" 200 766 "-" "Python-urllib/3.12"
+wslab-vuln  | 172.19.0.1 - - [14/Dec/2026:18:17:44 +0000] "GET /uploads/shell.php HTTP/1.1" 200 216 "-" "Python-urllib/3.12"
+
+===== FIXED app (:8081) access log =====
+wslab-fixed  | 172.19.0.1 - - [14/Dec/2026:18:19:50 +0000] "GET / HTTP/1.1" 200 999 "-" "curl/8.18.0"
+wslab-fixed  | 172.19.0.1 - - [14/Dec/2026:18:19:51 +0000] "GET / HTTP/1.1" 200 1018 "-" "Python-urllib/3.12"
+wslab-fixed  | 172.19.0.1 - - [14/Dec/2026:18:19:51 +0000] "POST / HTTP/1.1" 200 975 "-" "Python-urllib/3.12"
+wslab-fixed  | 172.19.0.1 - - [14/Dec/2026:18:19:51 +0000] "GET /uploads/shell.php HTTP/1.1" 404 493 "-" "Python-urllib/3.12"
+wslab-fixed  | 172.19.0.1 - - [14/Dec/2026:18:19:52 +0000] "GET / HTTP/1.1" 200 1018 "-" "Python-urllib/3.12"
+wslab-fixed  | 172.19.0.1 - - [14/Dec/2026:18:19:52 +0000] "POST / HTTP/1.1" 200 1006 "-" "Python-urllib/3.12"
+wslab-fixed  | 172.19.0.1 - - [14/Dec/2026:18:19:52 +0000] "GET /download.php?id=6257d0d670d6bbd1f5e5fd2e7baf2bc6.png HTTP/1.1" 200 403 "-" "Python-urllib/3.12"
+wslab-fixed  | 172.19.0.1 - - [14/Dec/2026:18:19:54 +0000] "POST / HTTP/1.1" 200 1069 "-" "Python-urllib/3.12"

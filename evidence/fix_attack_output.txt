@@ -1,0 +1,33 @@
+[*] Target: http://127.0.0.1:8081
+[*] CSRF token obtained: 0d494453a1ab88c70a96db776344916189a321d0ce1ddc2e4e0027c6bc6ee34a
+[*] Uploading web shell (avatar=shell.php, Content-Type: image/png)...
+    HTTP 200
+    Upload response:
+        <!doctype html>
+        <html lang="en">
+        <head><meta charset="utf-8"><title>Profile picture (fixed)</title></head>
+        <body style="font-family:system-ui;max-width:640px;margin:40px auto">
+          <h1>Upload your profile picture</h1>
+          <p style="color:#070">Hardened version.</p>
+          <form method="post" enctype="multipart/form-data">
+            <!-- FIX 1: CSRF token travels with every upload -->
+            <input type="hidden" name="csrf" value="0d494453a1ab88c70a96db776344916189a321d0ce1ddc2e4e0027c6bc6ee34a">
+            <input type="file" name="avatar" required>
+            <button type="submit">Upload</button>
+          </form>
+          <pre>REJECTED: Extension .php not allowed.</pre></body>
+        </html>
+[*] Requesting the planted shell: http://127.0.0.1:8081/uploads/shell.php
+    HTTP 404
+    Shell response:
+        <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+        <html><head>
+        <title>404 Not Found</title>
+        </head><body>
+        <h1>Not Found</h1>
+        <p>The requested URL was not found on this server.</p>
+        <hr>
+        <address>Apache/2.4.71 (Debian) Server at 127.0.0.1 Port 8081</address>
+        </body></html>
+[-] No flag. The upload was blocked or the file was not executed.
+RESULT: NO_FLAG
