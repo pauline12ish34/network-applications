@@ -1,5 +1,5 @@
 [*] Target: http://127.0.0.1:8081
-[*] CSRF token obtained: 0d494453a1ab88c70a96db776344916189a321d0ce1ddc2e4e0027c6bc6ee34a
+[*] CSRF token obtained: ce76925329dbcfa6bd8debca97df02cc9dc436b8ff75a6992e8bb0e58c46c05e
 [*] Uploading web shell (avatar=shell.php, Content-Type: image/png)...
     HTTP 200
     Upload response:
@@ -11,7 +11,7 @@
           <p style="color:#070">Hardened version.</p>
           <form method="post" enctype="multipart/form-data">
             <!-- FIX 1: CSRF token travels with every upload -->
-            <input type="hidden" name="csrf" value="0d494453a1ab88c70a96db776344916189a321d0ce1ddc2e4e0027c6bc6ee34a">
+            <input type="hidden" name="csrf" value="ce76925329dbcfa6bd8debca97df02cc9dc436b8ff75a6992e8bb0e58c46c05e">
             <input type="file" name="avatar" required>
             <button type="submit">Upload</button>
           </form>

@@ -25,7 +25,15 @@ same attack is blocked, while legitimate image uploads still work.
 
 OWASP Top 10 (2017, as covered in class) categories touched: **A1 Injection**,
 **A6 Security Misconfiguration**, **A5 Broken Access Control**,
-**A3 Sensitive Data Exposure**, **A10 Insufficient Logging & Monitoring**.
+**A3 Sensitive Data Exposure**, **A7 Cross-Site Scripting**,
+**A10 Insufficient Logging & Monitoring**.
+
+A second, browser-only weakness is also demonstrated: an uploaded SVG carrying
+`<script>` (stored XSS). Because the app accepts `image/svg+xml` and stores the
+file in the web root, opening it runs attacker JavaScript in the site's origin,
+which can read the `demo_auth` cookie — set without HttpOnly. XSS is a
+browser-side attack, so it steals cookies/session rather than the server-side
+flag; the web-shell is what reads the flag.
 
 ## 2. Exploit steps and evidence
 
@@ -76,12 +84,7 @@ with a `FIX n` tag. Mapped to the lecture "prevention" slides:
 | 7 | Store in `/var/uploads`, **outside** the web root | Nothing uploaded is directly requestable or executable | A6 Misconfiguration |
 | 8 | Serve via `download.php` with `nosniff` + `Content-Disposition` + CSP | Browser treats the file as inert data, not code | XSS prevention (encoding) |
 | 9 | Session cookie `HttpOnly` + `Secure` + `SameSite` | Script cannot steal the session if any XSS slips through | HttpOnly slides |
-
-> Note: FIX 5 (GD re-encoding) activates automatically when the GD extension is
-> built into the image. In this instance GD was left out because the Debian
-> package mirror was returning HTTP 503 at build time; FIX 3, FIX 4 and FIX 7
-> still block the exploit, as the verification shows. Re-enable GD by
-> uncommenting the apt/GD block in `fixed/Dockerfile` (see README).
+| 10 | SVG disallowed (allowlist) + re-encode to PNG | Removes the stored-XSS vector entirely; an SVG is never stored or served | XSS prevention |
 
 Even if one layer failed, another stops the attack: the extension check, the
 magic-byte check, and the re-encode each independently reject `shell.php`, and

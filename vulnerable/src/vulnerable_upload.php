@@ -9,6 +9,17 @@
  * [[ MISTAKE 1 ]] and [[ MISTAKE 2 ]] below. Do NOT copy this into real code.
  */
 
+// [[ MISTAKE 3 (bonus) ]] A session-style cookie set WITHOUT the HttpOnly flag.
+// Because JavaScript can read it, an uploaded SVG that runs script (stored XSS)
+// can steal it. The fixed app sets HttpOnly, so script cannot read it (slides 7-8).
+if (empty($_COOKIE['demo_auth'])) {
+    setcookie('demo_auth', 'USER-223012561-' . bin2hex(random_bytes(3)), [
+        'path'     => '/',
+        'httponly' => false,   // <-- the flaw that makes XSS cookie theft possible
+        'samesite' => 'Lax',
+    ]);
+}
+
 $msg = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['avatar'])) {

@@ -1,0 +1,6 @@
+CRUD takeover evidence
+normal->admin: 403
+admin->admin: 200
+admin cookie HttpOnly: no
+attacker-with-stolen-session->admin: 200
+admin data captured: FLAG-223012561-admindata

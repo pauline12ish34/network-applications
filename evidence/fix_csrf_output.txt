@@ -11,7 +11,7 @@
           <p style="color:#070">Hardened version.</p>
           <form method="post" enctype="multipart/form-data">
             <!-- FIX 1: CSRF token travels with every upload -->
-            <input type="hidden" name="csrf" value="baed4991a174d5f3bb8ec00af8180d1afa7a573be82501ef129a913d6a9c9765">
+            <input type="hidden" name="csrf" value="7dfbf7ad68251d125265cc917fb86203b07eb350f4cef0ae4560a840917b274c">
             <input type="file" name="avatar" required>
             <button type="submit">Upload</button>
           </form>

@@ -27,3 +27,28 @@ services:
       - STUDENT_ID=223012561
     volumes:
       - ./storage:/flag
+
+  # Vulnerable CRUD app (login + admin dashboard)  ->  http://127.0.0.1:8082
+  # Demonstrates: normal user uploads a malicious SVG avatar -> admin views it
+  # on the dashboard -> admin's session is stolen -> attacker reaches admin data.
+  crud:
+    build:
+      context: .
+      dockerfile: crud/Dockerfile
+    container_name: wslab-crud
+    ports:
+      - "8082:80"
+    environment:
+      - FLAG=FLAG-223012561-admindata
+
+  # Mallory's OWN server (the attacker's machine)  ->  http://127.0.0.1:8090
+  # Hosts the cookie collector (steal.php) and her loot dashboard (index.php).
+  # In a real attack this is a different computer; here it is a separate
+  # container so the cross-origin theft is modelled honestly.
+  attacker:
+    build:
+      context: .
+      dockerfile: attacker/Dockerfile
+    container_name: wslab-attacker
+    ports:
+      - "8090:80"

@@ -1,0 +1,21 @@
+[*] Target: http://127.0.0.1:8081
+[*] CSRF token obtained: 54902d3fffff116a543d592cb2f34765ac898d28fe0cc90a476400ae3cd90b2f
+[*] Uploading xss.svg (Content-Type: image/svg+xml)...
+    HTTP 200
+    Upload response:
+        <!doctype html>
+        <html lang="en">
+        <head><meta charset="utf-8"><title>Profile picture (fixed)</title></head>
+        <body style="font-family:system-ui;max-width:640px;margin:40px auto">
+          <h1>Upload your profile picture</h1>
+          <p style="color:#070">Hardened version.</p>
+          <form method="post" enctype="multipart/form-data">
+            <!-- FIX 1: CSRF token travels with every upload -->
+            <input type="hidden" name="csrf" value="54902d3fffff116a543d592cb2f34765ac898d28fe0cc90a476400ae3cd90b2f">
+            <input type="file" name="avatar" required>
+            <button type="submit">Upload</button>
+          </form>
+          <pre>REJECTED: Extension .svg not allowed.</pre></body>
+        </html>
+[-] Upload rejected; the SVG never reached the web root.
+RESULT: XSS_BLOCKED

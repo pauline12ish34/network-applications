@@ -3,8 +3,11 @@
 # relative to web-security-lab/.
 FROM php:8.2-apache
 
-# (seed.php writes the flag to a file; its optional SQLite mirror is skipped
-#  automatically when pdo_sqlite is absent, so this image needs no extra build.)
+# pdo_sqlite lets seed.php also mirror the flag into an admin.flag table.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends libsqlite3-dev \
+ && docker-php-ext-install pdo_sqlite \
+ && rm -rf /var/lib/apt/lists/*
 
 # App source: vulnerable_upload.php, index.php, uploads/.
 COPY vulnerable/src/ /var/www/html/

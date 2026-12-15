@@ -1,0 +1,20 @@
+[*] Target: http://127.0.0.1:8080
+[*] CSRF token obtained: (none / not sent)
+[*] Uploading xss.svg (Content-Type: image/svg+xml)...
+    HTTP 200
+    Upload response:
+        <!doctype html>
+        <html lang="en">
+        <head><meta charset="utf-8"><title>Profile picture (vulnerable)</title></head>
+        <body style="font-family:system-ui;max-width:640px;margin:40px auto">
+          <h1>Upload your profile picture</h1>
+          <p style="color:#b00">Demo app with a deliberate security hole. Localhost only.</p>
+          <form method="post" enctype="multipart/form-data">
+            <input type="file" name="avatar" required>
+            <button type="submit">Upload</button>
+          </form>
+          <p>Avatar saved at <a href="uploads/xss.svg">uploads/xss.svg</a></p></body>
+        </html>
+    Served back: HTTP 200, contains <script>: True
+[+] SVG stored verbatim in the web root -> opening it in a browser runs the script (stored XSS).
+RESULT: XSS_STORED
